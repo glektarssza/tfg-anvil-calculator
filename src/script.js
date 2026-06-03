@@ -115,7 +115,7 @@ document.getElementById("calculate-button").addEventListener("click", function()
 
     remainingHits.forEach(hit => {
       const hitValue = actions[hit];
-      const actionsNeeded = Math.ceil(preTargetValue / hitValue);
+      const actionsNeeded = Math.floor(preTargetValue / hitValue);
       if (actionsNeeded < minActions && (preTargetValue % hitValue === 0 || preTargetValue + hitValue <= targetValue)) {
         minActions = actionsNeeded;
         bestHitAction = hit;
